@@ -26,7 +26,19 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 tahun_n      = datetime.now().year
 tahun_n1     = tahun_n - 1
 tahun_n2     = tahun_n - 2
-daftar_tahun = [tahun_n, tahun_n1, tahun_n2]
+def baca_tahun_aktif():
+    """Daftar tahun dari download_json.py (n+1 ikut bila datanya sudah ada). File tidak ada/kedaluwarsa -> n, n-1, n-2"""
+    standar = [tahun_n, tahun_n - 1, tahun_n - 2]
+    try:
+        with open(os.path.join(BASE_DIR, 'scripts', 'induk', 'tahun_aktif.json'), 'r', encoding='utf-8') as f:
+            info = json.load(f)
+        if info.get('tahun_n1') == tahun_n + 1 and info.get('aktif_n1'):
+            return [tahun_n + 1] + standar
+    except Exception:
+        pass
+    return standar
+
+daftar_tahun = baca_tahun_aktif()
 
 # MENGGUNAKAN LOG TUNGGAL (Sama dengan script download)
 LOG_DIR = os.path.join(BASE_DIR, 'logs', 'pengadaan')
@@ -192,7 +204,7 @@ def process_tahun(tahun):
     if df_ina.empty:
         # PENGAMAN: data Inaproc kosong dianggap TIDAK VALID.
         # Jika hasil lama tahun ini sudah ada -> lewati, pertahankan file lama (jangan ditimpa data tanpa realisasi).
-        if os.path.exists(output_json):
+        if os.path.exists(output_json) and tahun <= tahun_n:
             log_print(f"⚠️ Tahun {tahun}: data Inaproc KOSONG / tidak terbaca ({path_ina}). Dianggap tidak valid -> tahun {tahun} DILEWATI, hasil lama dipertahankan.")
             tahun_dilewati.append((tahun, "data Inaproc kosong/tidak terbaca, memakai hasil lama"))
             return None
@@ -1157,7 +1169,7 @@ def process_tahun(tahun):
     final_df = pd.concat(bagian, ignore_index=True) if bagian else pd.DataFrame()
     if final_df.empty:
         log_print(f"⚠️ Tahun {tahun}: tidak ada data sama sekali (Inaproc dan RUP kosong). Tahun {tahun} dilewati.")
-        tahun_dilewati.append((tahun, "tidak ada data sama sekali (Inaproc dan RUP kosong)"))
+        if tahun <= tahun_n: tahun_dilewati.append((tahun, "tidak ada data sama sekali (Inaproc dan RUP kosong)"))
         return None
     final_df = final_df.map(bersihkan_teks)
     final_df['Satuan Kerja'] = final_df['Satuan Kerja'].astype(str).str.replace(r'\s+', ' ', regex=True).str.strip().str.upper()

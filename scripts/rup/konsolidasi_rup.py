@@ -19,7 +19,19 @@ warnings.filterwarnings("ignore")
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 tahun_n  = datetime.now().year       
-daftar_tahun = [tahun_n, tahun_n - 1, tahun_n - 2]
+def baca_tahun_aktif():
+    """Daftar tahun dari download_json.py (n+1 ikut bila datanya sudah ada). File tidak ada/kedaluwarsa -> n, n-1, n-2"""
+    standar = [tahun_n, tahun_n - 1, tahun_n - 2]
+    try:
+        with open(os.path.join(BASE_DIR, 'scripts', 'induk', 'tahun_aktif.json'), 'r', encoding='utf-8') as f:
+            info = json.load(f)
+        if info.get('tahun_n1') == tahun_n + 1 and info.get('aktif_n1'):
+            return [tahun_n + 1] + standar
+    except Exception:
+        pass
+    return standar
+
+daftar_tahun = baca_tahun_aktif()
 
 LOG_DIR = os.path.join(BASE_DIR, 'logs', 'rup')
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -207,7 +219,7 @@ def process_tahun(tahun):
     # ---------------------------------------------------------
     # LOGIKA SKIP: Melewati tahun n-1 & n-2 jika file Excel sudah ada
     # ---------------------------------------------------------
-    if tahun != tahun_n and os.path.exists(output_dir):
+    if tahun < tahun_n and os.path.exists(output_dir):
         file_sudah_ada = any(f.startswith(f'Konsolidasi_RUP Tahun {tahun}') and f.endswith('.xlsx') for f in os.listdir(output_dir))
         if file_sudah_ada:
             log_print(f"  -> [SKIP] Excel Tahun {tahun} sudah ada (Final).")

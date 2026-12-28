@@ -85,6 +85,13 @@ if __name__ == "__main__":
 
     # Gabungkan target Tahun N dan Tahun N-1 menjadi antrean tugas
     daftar_tahun = [tahun_n, tahun_n - 1]
+    try:
+        with open(os.path.join(BASE_DIR, 'scripts', 'induk', 'tahun_aktif.json'), 'r', encoding='utf-8') as f:
+            _info = json.load(f)
+        if _info.get('tahun_n1') == tahun_n + 1 and _info.get('aktif_n1'):
+            daftar_tahun = [tahun_n + 1, tahun_n, tahun_n - 1]
+    except Exception:
+        pass
     tasks = [(t, u) for t in daftar_tahun for u in urls]
 
     tahun_aktif = None

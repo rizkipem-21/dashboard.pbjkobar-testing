@@ -315,7 +315,7 @@
 </div>
 
 <script>
-let currentYear = "2026";
+let currentYear = String(new Date().getFullYear());
 let activeTabIndex = 4;   // 4 = Total Keseluruhan Paket (tab pertama yang terbuka)
 let rawData = [];
 let filteredData = [];
@@ -768,8 +768,28 @@ async function downloadExcelHarian() {
 
 // INISIALISASI
 updateThemeButton();
+// === DAFTAR TAHUN DINAMIS: n, n-1, n-2 (otomatis tiap tahun). TEPRA tidak menampilkan tahun n+1 ===
+async function muatDaftarTahun(idSelect, pathJson, diutamakan, sertakanN1 = true) {
+  const sel = document.getElementById(idSelect);
+  const n = new Date().getFullYear();
+  const tahun = [n, n - 1, n - 2];
+  if (sertakanN1) {
+    try {
+      const res = await fetch(pathJson + "?t=" + Date.now());
+      if (res.ok) {
+        const info = await res.json();
+        if (info.tahun_n1 === n + 1 && info.aktif_n1) tahun.unshift(n + 1);
+      }
+    } catch (e) {}
+  }
+  const pilih = tahun.includes(Number(diutamakan)) ? String(diutamakan) : String(n);
+  sel.innerHTML = tahun.map(t => `<option value="${t}">${t}</option>`).join("");
+  sel.value = pilih;
+  return pilih;
+}
+
 loadLastUpdate();
-fetchTabData();
+muatDaftarTahun("selectYear", "../data/tahun_aktif.json", currentYear, false).then(y => { currentYear = y; fetchTabData(); });
 
 </script>
 </body>

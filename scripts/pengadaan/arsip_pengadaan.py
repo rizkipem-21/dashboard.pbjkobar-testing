@@ -42,7 +42,7 @@ def hash_file(path):
     return h.hexdigest()
 
 
-for tahun in (now.year, now.year - 1, now.year - 2):
+for tahun in (now.year + 1, now.year, now.year - 1, now.year - 2):
     master = os.path.join(BASE_DIR, 'data', str(tahun), f'master_pengadaan_{tahun}.xlsx')
     if not os.path.exists(master): continue
     tujuan = os.path.join(BASE_DIR, 'arsip_lokal', 'pengadaan', str(tahun))

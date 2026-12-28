@@ -476,9 +476,30 @@
       } catch (e) {}
     }
 
-    window.onload = () => {
+    // === DAFTAR TAHUN DINAMIS: n, n-1, n-2 (otomatis tiap tahun). Tahun n+1 muncul bila sudah aktif di tahun_aktif.json ===
+    async function muatDaftarTahun(idSelect, pathJson, diutamakan, sertakanN1 = true) {
+      const sel = document.getElementById(idSelect);
+      const n = new Date().getFullYear();
+      const tahun = [n, n - 1, n - 2];
+      if (sertakanN1) {
+        try {
+          const res = await fetch(pathJson + "?t=" + Date.now());
+          if (res.ok) {
+            const info = await res.json();
+            if (info.tahun_n1 === n + 1 && info.aktif_n1) tahun.unshift(n + 1);
+          }
+        } catch (e) {}
+      }
+      const pilih = tahun.includes(Number(diutamakan)) ? String(diutamakan) : String(n);
+      sel.innerHTML = tahun.map(t => `<option value="${t}">${t}</option>`).join("");
+      sel.value = pilih;
+      return pilih;
+    }
+
+    window.onload = async () => {
       updateThemeButton();
       updateViewModeButton();
+      await muatDaftarTahun("selectYearGlobal", "data/tahun_aktif.json", null);
       checkUrlHash();
       fetchVersiApp();
     };

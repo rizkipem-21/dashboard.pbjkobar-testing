@@ -267,7 +267,7 @@ def sumber_yang_butuh(e, tahun, output_path):
     data_dir = os.path.join(BASE_DIR, 'data', str(tahun))
     perlu = []
     if 'rup' in e['sumber']:
-        lewati = (tahun != tahun_n) and os.path.exists(os.path.join(data_dir, f'rekap_rup_{tahun}.json'))
+        lewati = (tahun < tahun_n) and os.path.exists(os.path.join(data_dir, f'rekap_rup_{tahun}.json'))
         if not lewati: perlu.append('rup')
     if 'pengadaan' in e['sumber']:
         lewati = (tahun == tahun_n2) and (os.path.exists(os.path.join(data_dir, f'rekap_pengadaan_{tahun}.json')) or os.path.exists(output_path))
@@ -363,7 +363,7 @@ def proses_url(e, tahun, perlu, output_path, filename):
     if hitung_baris(data) == 0:
         if ada_lama:
             log_print(f"  -> [Aman] Data API kosong (null), mempertahankan file {filename} lama yang utuh.")
-            daftar_kosong.append(f"ℹ️ {tag.replace('_', ' ')}")
+            if tahun <= tahun_n: daftar_kosong.append(f"ℹ️ {tag.replace('_', ' ')}")
             stats['kosong'] += 1
         else:
             tulis_json_aman(output_path, [])
@@ -383,6 +383,61 @@ def proses_url(e, tahun, perlu, output_path, filename):
 # ======================================================
 # MAIN
 # ======================================================
+# ======================================================
+# TAHUN AKTIF (n selalu aktif; n+1 mulai 1 November bila API-nya sudah berisi data)
+# Hasil ditulis ke scripts/induk/tahun_aktif.json dan dibaca oleh semua skrip generate.
+# ======================================================
+TAHUN_AKTIF_FILE = os.path.join(BASE_DIR, 'scripts', 'induk', 'tahun_aktif.json')
+
+def probe_ada_data(url_tmpl, tahun):
+    """Cek ringan 1x (tanpa ulang): apakah endpoint ini punya data untuk tahun tsb"""
+    target = url_tmpl.replace('{tahun}', str(tahun))
+    target = re.sub(r'([?&])limit=\d+', r'\1limit=1', target)
+    try:
+        resp = requests.get(target, headers=HEADERS, timeout=30)
+        if resp.status_code != 200: return False
+        d = resp.json()
+    except Exception:
+        return False
+    if isinstance(d, list): return len(d) > 0
+    if isinstance(d, dict):
+        for k in ('data', 'items', 'results'):
+            if isinstance(d.get(k), list): return len(d[k]) > 0
+    return False
+
+def tentukan_tahun_aktif(entries):
+    """n selalu aktif. n+1 aktif bila sudah >= 1 November DAN ada API n+1 yang berisi data.
+    Selama n+1 masih kosong, pengecekan hanya 1x per hari (jalan berikutnya di hari yang sama dilewati)."""
+    n1 = tahun_n + 1
+    hari_ini = datetime.now().strftime('%Y-%m-%d')
+    try:
+        with open(TAHUN_AKTIF_FILE, 'r', encoding='utf-8') as f: info = json.load(f)
+    except Exception:
+        info = {}
+    if info.get('tahun_n1') != n1:
+        info = {'tahun_n1': n1, 'aktif_n1': False, 'cek_terakhir': ''}
+
+    if info.get('aktif_n1'):
+        log_print(f"ℹ️ Tahun {n1} aktif (data sudah tersedia), ikut diunduh.")
+    elif datetime.now().month < 11:
+        log_print(f"ℹ️ Tahun {n1} belum dicek (mulai 1 November).")
+    elif info.get('cek_terakhir') == hari_ini:
+        log_print(f"ℹ️ Tahun {n1}: hari ini sudah dicek dan belum ada data, dilewati sampai besok.")
+    else:
+        log_print(f"🔎 Mengecek ketersediaan data tahun {n1} (1x per hari)...")
+        info['cek_terakhir'] = hari_ini
+        if any(probe_ada_data(e['url'], n1) for e in entries if '{tahun}' in e['url']):
+            info['aktif_n1'] = True
+            log_print(f"✅ Data tahun {n1} sudah tersedia, mulai diunduh.")
+            daftar_peringatan.append(f"ℹ️ Data tahun {n1} sudah tersedia, mulai diunduh dan diproses.")
+        else:
+            log_print(f"ℹ️ Tahun {n1}: semua API masih kosong, dicoba lagi besok.")
+
+    info['tahun'] = ([n1] if info['aktif_n1'] else []) + [tahun_n, tahun_n - 1, tahun_n - 2]
+    tulis_json_aman(TAHUN_AKTIF_FILE, info)
+    tulis_json_aman(os.path.join(BASE_DIR, 'data', 'tahun_aktif.json'), info)   # salinan untuk halaman web
+    return info['tahun']
+
 def main():
     waktu_mulai = time.time()
     log_print("\n" + "=" * 55)
@@ -397,7 +452,9 @@ def main():
     log_print(f"ℹ️ {len(entries)} endpoint unik digabung dari url_rup.txt + url_pengadaan.txt")
     muat_streak()
 
-    for t in daftar_tahun:
+    tahun_aktif = tentukan_tahun_aktif(entries)
+    urutan_tahun = [tahun_n] + [t for t in tahun_aktif if t != tahun_n]   # tahun n diunduh lebih dulu
+    for t in urutan_tahun:
         data_dir = os.path.join(BASE_DIR, 'data', str(t))
         os.makedirs(data_dir, exist_ok=True)
         log_print(f'\n{"=" * 55}\n   DOWNLOAD DATA TAHUN {t}\n{"=" * 55}')

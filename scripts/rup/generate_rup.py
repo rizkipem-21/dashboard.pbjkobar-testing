@@ -24,7 +24,19 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 tahun_n  = datetime.now().year       
 tahun_n1 = tahun_n - 1               
 tahun_n2 = tahun_n - 2               
-daftar_tahun = [tahun_n, tahun_n1, tahun_n2]
+def baca_tahun_aktif():
+    """Daftar tahun dari download_json.py (n+1 ikut bila datanya sudah ada). File tidak ada/kedaluwarsa -> n, n-1, n-2"""
+    standar = [tahun_n, tahun_n - 1, tahun_n - 2]
+    try:
+        with open(os.path.join(BASE_DIR, 'scripts', 'induk', 'tahun_aktif.json'), 'r', encoding='utf-8') as f:
+            info = json.load(f)
+        if info.get('tahun_n1') == tahun_n + 1 and info.get('aktif_n1'):
+            return [tahun_n + 1] + standar
+    except Exception:
+        pass
+    return standar
+
+daftar_tahun = baca_tahun_aktif()
 
 LOG_DIR = os.path.join(BASE_DIR, 'logs', 'rup')
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -239,11 +251,11 @@ if __name__ == "__main__":
     peringatan = []
     for t in daftar_tahun:
         output_json_cek = os.path.join(BASE_DIR, 'data', str(t), f'rekap_rup_{t}.json')
-        if t != tahun_n and os.path.exists(output_json_cek):
+        if t < tahun_n and os.path.exists(output_json_cek):
             log_print(f"\n[SKIP] Tahun {t} sudah ada (final).")
             continue
         hasil = process_tahun(t)
-        if hasil == 0:
+        if hasil == 0 and t <= tahun_n:
             peringatan.append(f"• Tahun {t}: data master kosong, tahun dilewati (hasil lama dipertahankan)")
 
     with open(os.path.join(BASE_DIR, "data", "last-update-rup.txt"), "w", encoding='utf-8') as f:

@@ -240,24 +240,27 @@
     tbody tr.row-card, tbody tr.row-card:hover { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; background: #fff !important; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 1px 6px rgba(26,58,107,0.08); }
     tbody tr.row-card td { display: block; border: none !important; padding: 0 !important; min-width: 0; max-width: none !important; text-align: left !important; white-space: normal !important; word-break: break-word; }
 
+    /* Urutan kolom: 1 No, 2 Kode, 3 Nama Paket, 4 Sub Kegiatan, 5 Jenis/Metode, 6 Status, 7 Pagu/HPS, 8 Hasil, 9 Efisiensi */
     .row-card td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 700; font-size: 0.72rem !important; align-self: center; }
     .row-card td:nth-child(1)::before { content: "No. "; }
-    .row-card td:nth-child(5) { grid-column: 2 / 4; grid-row: 1; justify-self: end; max-width: 75% !important; }
-    .row-card td:nth-child(5) .badge { width: auto; padding: 3px 10px; }
+    .row-card td:nth-child(6) { grid-column: 2 / 4; grid-row: 1; justify-self: end; max-width: 75% !important; }
+    .row-card td:nth-child(6) .badge { width: auto; padding: 3px 10px; }
     .row-card td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
-    .row-card td:nth-child(2) { grid-column: 1 / -1; grid-row: 3; }
-    .row-card td:nth-child(4) { grid-column: 1 / -1; grid-row: 4; }
-    .row-card td:nth-child(6) { grid-column: 1; grid-row: 5; }
-    .row-card td:nth-child(7) { grid-column: 2; grid-row: 5; font-size: 0.78rem !important; }
-    .row-card td:nth-child(8) { grid-column: 3; grid-row: 5; font-size: 0.78rem !important; }
-    .row-card td:nth-child(n+6)::before { content: attr(data-label); display: block; font-size: 0.58rem; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 2px; }
+    .row-card td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+    .row-card td:nth-child(2) { grid-column: 1 / -1; grid-row: 4; }
+    .row-card td:nth-child(5) { grid-column: 1 / -1; grid-row: 5; }
+    .row-card td:nth-child(7) { grid-column: 1; grid-row: 6; }
+    .row-card td:nth-child(8) { grid-column: 2; grid-row: 6; font-size: 0.78rem !important; }
+    .row-card td:nth-child(9) { grid-column: 3; grid-row: 6; font-size: 0.78rem !important; }
+    .row-card td:nth-child(4)::before,
+    .row-card td:nth-child(n+7)::before { content: attr(data-label); display: block; font-size: 0.58rem; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 2px; }
 
     .row-card td div[style*="0.65rem"] { font-size: 0.76rem !important; }
     .row-card td div[style*="0.55rem"] { font-size: 0.68rem !important; }
     .row-card td:nth-child(3) > div:first-child { font-size: 0.84rem !important; font-weight: 600; line-height: 1.3 !important; }
 
     html.dark tbody tr.row-card, html.dark tbody tr.row-card:hover { background: #162033 !important; border-color: #263449; box-shadow: 0 1px 6px rgba(0,0,0,0.4); }
-    html.dark .row-card td:nth-child(n+6)::before { color: #94a3b8; }
+    html.dark .row-card td:nth-child(4)::before, html.dark .row-card td:nth-child(n+7)::before { color: #94a3b8; }
   }
 </style>
 </head>
@@ -387,14 +390,15 @@
   <table>
     <thead>
       <tr>
-        <th style="width:4%; text-align:center;">No</th>
-        <th style="width:14%; text-align:center;">Kode Paket / RUP</th>
-        <th style="width:26%; text-align:center;">Nama Paket / Satuan Kerja</th>
-        <th style="width:14%; text-align:center;">Jenis / Metode</th>
-        <th style="width:10%; text-align:center;">Status</th>
-        <th style="width:11%; text-align:center;">Nilai Pagu / HPS</th>
-        <th style="width:11%; text-align:center;">Hasil Pemilihan</th>
-        <th style="width:10%; text-align:center;">Efisiensi</th>
+        <th style="width:4%;  text-align:center;">No</th>
+        <th style="width:12%; text-align:center;">Kode Paket / RUP</th>
+        <th style="width:22%; text-align:center;">Nama Paket / Satuan Kerja</th>
+        <th style="width:14%; text-align:center;">Sub Kegiatan</th>
+        <th style="width:12%; text-align:center;">Jenis / Metode</th>
+        <th style="width:9%;  text-align:center;">Status</th>
+        <th style="width:10%; text-align:center;">Nilai Pagu / HPS</th>
+        <th style="width:9%;  text-align:center;">Hasil Pemilihan</th>
+        <th style="width:8%;  text-align:center;">Efisiensi</th>
       </tr>
     </thead>
   </table>
@@ -408,14 +412,15 @@
   <table id="mainTable">
     <thead id="mainThead">
       <tr>
-        <th style="width:4%; text-align:center;">No</th>
-        <th style="width:14%; text-align:center;">Kode Paket / RUP</th>
-        <th style="width:26%; text-align:center;">Nama Paket / Satuan Kerja</th>
-        <th style="width:14%; text-align:center;">Jenis / Metode</th>
-        <th style="width:10%; text-align:center;">Status</th>
-        <th style="width:11%; text-align:center;">Nilai Pagu / HPS</th>
-        <th style="width:11%; text-align:center;">Hasil Pemilihan</th>
-        <th style="width:10%; text-align:center;">Efisiensi</th>
+        <th style="width:4%;  text-align:center;">No</th>
+        <th style="width:12%; text-align:center;">Kode Paket / RUP</th>
+        <th style="width:22%; text-align:center;">Nama Paket / Satuan Kerja</th>
+        <th style="width:14%; text-align:center;">Sub Kegiatan</th>
+        <th style="width:12%; text-align:center;">Jenis / Metode</th>
+        <th style="width:9%;  text-align:center;">Status</th>
+        <th style="width:10%; text-align:center;">Nilai Pagu / HPS</th>
+        <th style="width:9%;  text-align:center;">Hasil Pemilihan</th>
+        <th style="width:8%;  text-align:center;">Efisiensi</th>
       </tr>
     </thead>
     <tbody id="tableBody"></tbody>
@@ -472,7 +477,7 @@ let allData     = [];
 let filtered    = [];
 let currentPage = 1;
 let perPage     = 10;
-let currentYear = "2026";
+let currentYear = String(new Date().getFullYear());
 
 // === MODE GELAP ===
 function updateThemeButton() {
@@ -860,7 +865,7 @@ function renderTable() {
   const totalPage = Math.ceil(filtered.length / perPage);
 
   if (pageData.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" class="td-center" style="padding:20px; color:#64748b;">Tidak ada data ditemukan.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="td-center" style="padding:20px; color:#64748b;">Tidak ada data ditemukan.</td></tr>`;
   }
 
   pageData.forEach((row, index) => {
@@ -890,6 +895,8 @@ function renderTable() {
              
     const textInfo = `<div style="font-size:0.65rem; margin-bottom:3px; line-height:1.2; color:#1a3a6b;">${row["Nama Paket"] ?? "-"}</div>
                       <div style="font-size:0.55rem; color:#64748b;">${row["Satuan Kerja"] ?? "-"}</div>`;
+
+    const subKegiatan = `<div style="font-size:0.65rem; line-height:1.3; color:#1a3a6b;">${row["Nama Sub Kegiatan"] || "-"}</div>`;
              
     const jenisInfo = `<div style="font-size:0.65rem; margin-bottom:2px; color:#1a3a6b;">${row["Metode Pemilihan"] ?? "-"}</div>
                        <div style="font-size:0.55rem; color:#64748b;">${row["Jenis Pengadaan"] ?? "-"}</div>
@@ -904,6 +911,7 @@ function renderTable() {
       <td class="td-center" data-label="No" style="color:#94a3b8; font-size:0.65rem;">${start + index + 1}</td>
       <td data-label="Kode Paket / RUP">${idDisplay}</td>
       <td data-label="Nama Paket / Satuan Kerja" style="max-width:350px; white-space:normal;">${textInfo}</td>
+      <td data-label="Sub Kegiatan">${subKegiatan}</td>
       <td data-label="Jenis / Metode">${jenisInfo}</td>
       <td data-label="Status">${badgeStatus(row)}</td>
       <td class="td-rupiah" data-label="Pagu / HPS">${nilaiPagu}</td>
@@ -1046,7 +1054,7 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
         return hasilStatus;
       };
 
-      // 1. SIAPKAN DATA DETAIL (SHEET 2 - HANYA 13 KOLOM)
+      // 1. SIAPKAN DATA DETAIL (SHEET 2 - 16 KOLOM, TERMASUK PROGRAM/KEGIATAN/SUB KEGIATAN)
       const exportDetail = filtered.map((row, index) => {
         const pagu  = row["Nilai Pagu RUP"];
         const hasil = row["Nilai Hasil Pemilihan"];
@@ -1060,6 +1068,9 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
           "Kode Paket"           : row["Kode Paket"] ?? "",
           "Kode RUP"             : row["Kode RUP"] ?? "",
           "Satuan Kerja"         : row["Satuan Kerja"] ?? "",
+          "Nama Program"         : row["Nama Program"] ?? "",
+          "Nama Kegiatan"        : row["Nama Kegiatan"] ?? "",
+          "Nama Sub Kegiatan"    : row["Nama Sub Kegiatan"] ?? "",
           "Nama Paket"           : row["Nama Paket"] ?? "",
           "Metode Pemilihan"     : row["Metode Pemilihan"] ?? "",
           "Jenis Pengadaan"      : row["Jenis Pengadaan"] ?? "",
@@ -1072,7 +1083,7 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
         };
       });
 
-      // 2. SIAPKAN DATA REKAP (SHEET 1 - HANYA 13 KOLOM) MENGGUNAKAN GROUP BY
+      // 2. SIAPKAN DATA REKAP (SHEET 1 - 16 KOLOM) MENGGUNAKAN GROUP BY
       const groupMap = {};
       filtered.forEach(row => {
         const rawRup = String(row["Kode RUP"] || "");
@@ -1096,6 +1107,9 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
           "Daftar Kode Paket"      : getUniqueString(group.map(r => r["Kode Paket"])),
           "Kode RUP"               : first["Kode RUP"] ?? "",
           "Satuan Kerja"           : first["Satuan Kerja"] ?? "",
+          "Nama Program"           : first["Nama Program"] ?? "",
+          "Nama Kegiatan"          : first["Nama Kegiatan"] ?? "",
+          "Nama Sub Kegiatan"      : first["Nama Sub Kegiatan"] ?? "",
           "Nama Paket"             : first["Nama Paket"] ?? "",
           "Metode Pemilihan"       : first["Metode Pemilihan"] ?? "",
           "Jenis Pengadaan"        : first["Jenis Pengadaan"] ?? "",
@@ -1135,7 +1149,7 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
         exportRekap, 
         "1. Rekap per RUP", 
         ['Nilai Pagu RUP', 'Total Nilai HPS', 'Total Hasil Pemilihan', 'Efisiensi'],
-        [{wch:6},{wch:30},{wch:18},{wch:38},{wch:50},{wch:22},{wch:28},{wch:22},{wch:28},{wch:20},{wch:20},{wch:20},{wch:20}]
+        [{wch:6},{wch:30},{wch:18},{wch:38},{wch:35},{wch:35},{wch:40},{wch:50},{wch:22},{wch:28},{wch:22},{wch:28},{wch:20},{wch:20},{wch:20},{wch:20}]
       );
 
       // Sheet 2: Detail
@@ -1143,7 +1157,7 @@ document.getElementById("downloadCurrent").addEventListener("click", () => {
         exportDetail, 
         "2. Detail per Paket", 
         ["Nilai Pagu RUP", "Nilai HPS", "Nilai Hasil Pemilihan", "Efisiensi"],
-        [{wch:6},{wch:20},{wch:18},{wch:38},{wch:50},{wch:22},{wch:32},{wch:22},{wch:28},{wch:20},{wch:20},{wch:20},{wch:20}]
+        [{wch:6},{wch:20},{wch:18},{wch:38},{wch:35},{wch:35},{wch:40},{wch:50},{wch:22},{wch:32},{wch:22},{wch:28},{wch:20},{wch:20},{wch:20},{wch:20}]
       );
 
       // 4. SIMPAN FILE
@@ -1223,8 +1237,28 @@ window.addEventListener("scroll", () => {
 // === INITIALIZATION ===
 initMultiSelects();
 updateThemeButton();
+// === DAFTAR TAHUN DINAMIS: n, n-1, n-2 (otomatis tiap tahun). Tahun n+1 muncul bila sudah aktif di tahun_aktif.json ===
+async function muatDaftarTahun(idSelect, pathJson, diutamakan, sertakanN1 = true) {
+  const sel = document.getElementById(idSelect);
+  const n = new Date().getFullYear();
+  const tahun = [n, n - 1, n - 2];
+  if (sertakanN1) {
+    try {
+      const res = await fetch(pathJson + "?t=" + Date.now());
+      if (res.ok) {
+        const info = await res.json();
+        if (info.tahun_n1 === n + 1 && info.aktif_n1) tahun.unshift(n + 1);
+      }
+    } catch (e) {}
+  }
+  const pilih = tahun.includes(Number(diutamakan)) ? String(diutamakan) : String(n);
+  sel.innerHTML = tahun.map(t => `<option value="${t}">${t}</option>`).join("");
+  sel.value = pilih;
+  return pilih;
+}
+
 loadLastUpdate();
-loadDataByYear(currentYear);
+muatDaftarTahun("selectYear", "../data/tahun_aktif.json", currentYear).then(y => { currentYear = y; loadDataByYear(currentYear); });
 
 </script>
 </body>
