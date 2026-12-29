@@ -301,28 +301,28 @@
   {
     "Satuan Kerja": "Dinas Perindustrian, Perdagangan, Koperasi, Usaha Kecil dan Menengah - 2.17.3.30.3.31.01.0000",
     "Pagu Program": 12023648326.0,
-    "Pagu Pengadaan": 5579913725.0,
+    "Pagu Pengadaan": 11165380839.0,
     "Paket Penyedia": 125.0,
     "RUP Penyedia": 11165380839.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
     "Total Paket Terumumkan": 125.0,
     "Total RUP Terumumkan": 11165380839.0,
-    "Selisih RUP Terumumkan": 5585467114.0,
-    "Persentase": 200.09952463915562
+    "Selisih RUP Terumumkan": 0.0,
+    "Persentase": 100.0
   },
   {
     "Satuan Kerja": "Dinas Perpustakaan dan Kearsipan - 2.23.2.24.0.00.01.0000",
     "Pagu Program": 700569391.0,
     "Pagu Pengadaan": 535177291.0,
-    "Paket Penyedia": 95.0,
-    "RUP Penyedia": 535177291.0,
+    "Paket Penyedia": 60.0,
+    "RUP Penyedia": 243855369.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
-    "Total Paket Terumumkan": 95.0,
-    "Total RUP Terumumkan": 535177291.0,
-    "Selisih RUP Terumumkan": 0.0,
-    "Persentase": 100.0
+    "Total Paket Terumumkan": 60.0,
+    "Total RUP Terumumkan": 243855369.0,
+    "Selisih RUP Terumumkan": -291321922.0,
+    "Persentase": 45.56534313037584
   },
   {
     "Satuan Kerja": "Dinas Pertanian - 3.27.0.00.0.00.01.0000",
@@ -366,15 +366,15 @@
   {
     "Satuan Kerja": "Dinas Tenaga Kerja dan Transmigrasi - 2.07.3.32.0.00.01.0000",
     "Pagu Program": 2330571134.0,
-    "Pagu Pengadaan": 1353030742.0,
+    "Pagu Pengadaan": 2150571134.0,
     "Paket Penyedia": 84.0,
     "RUP Penyedia": 1353030742.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
     "Total Paket Terumumkan": 84.0,
     "Total RUP Terumumkan": 1353030742.0,
-    "Selisih RUP Terumumkan": 0.0,
-    "Persentase": 100.0
+    "Selisih RUP Terumumkan": -797540392.0,
+    "Persentase": 62.914949457328674
   },
   {
     "Satuan Kerja": "Inspektorat Daerah - 6.01.0.00.0.00.01.0000",

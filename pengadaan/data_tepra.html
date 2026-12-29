@@ -778,7 +778,7 @@ async function muatDaftarTahun(idSelect, pathJson, diutamakan, sertakanN1 = true
       const res = await fetch(pathJson + "?t=" + Date.now());
       if (res.ok) {
         const info = await res.json();
-        if (info.tahun_n1 === n + 1 && info.aktif_n1) tahun.unshift(n + 1);
+        if (Array.isArray(info.tahun) && info.tahun.includes(n)) { tahun.length = 0; info.tahun.forEach(t => tahun.push(Number(t))); }
       }
     } catch (e) {}
   }
