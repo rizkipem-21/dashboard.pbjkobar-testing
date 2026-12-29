@@ -869,6 +869,26 @@ def process_tahun(tahun):
                   'df4': 'tender_pencatatan-swakelola (kd_swakelola_pct)', 'df5': 'tender_pengumuman (kd_tender)',
                   'df6': 'ekatalog_paket-e-purchasing (order_id)', 'df7': 'ekatalog-archive_paket-e-purchasing (kd_paket)'}
 
+    # Samakan kode satker: kd_satker (angka) -> kd_satker_str
+    map_satker = {}
+    for d in (df1, df1_2, df1_3, df1_4):
+        if {'kd_satker', 'kd_satker_str'}.issubset(d.columns):
+            for a, b in zip(d['kd_satker'], d['kd_satker_str']):
+                a, b = norm_kd(a), norm_kd(b)
+                if a and b: map_satker[a] = b
+    satker_tanpa_padanan = set()
+
+    def rapikan_satker(nama):
+        s = str(nama).strip()
+        m = re.search(r'\s*-\s*(\d+)$', s)
+        if not m: return s
+        if m.group(1) in map_satker:
+            return f"{s[:m.start()]} - {map_satker[m.group(1)]}"
+        if s not in satker_tanpa_padanan:
+            satker_tanpa_padanan.add(s)
+            log_print(f"⚠️ Tahun {tahun}: kode satker belum ada padanannya: {s}")
+        return s
+
     for _, ina in df_ina.iterrows():
         kode_paket = norm_kd(ina.get('kode_paket'))
         kd_list = [kode_paket] if kode_paket else []
