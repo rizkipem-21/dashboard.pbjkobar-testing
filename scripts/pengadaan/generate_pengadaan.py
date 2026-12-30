@@ -869,21 +869,25 @@ def process_tahun(tahun):
                   'df4': 'tender_pencatatan-swakelola (kd_swakelola_pct)', 'df5': 'tender_pengumuman (kd_tender)',
                   'df6': 'ekatalog_paket-e-purchasing (order_id)', 'df7': 'ekatalog-archive_paket-e-purchasing (kd_paket)'}
 
-    # Samakan kode satker: kd_satker (angka) -> kd_satker_str
+    # Samakan kode satker: akhiran angka -> kd_satker_str (dicocokkan lewat nama satker)
+    def kunci_nama(n):
+        return re.sub(r'\s+', ' ', str(n)).strip().upper()
+
     map_satker = {}
     for d in (df1, df1_2, df1_3, df1_4):
-        if {'kd_satker', 'kd_satker_str'}.issubset(d.columns):
-            for a, b in zip(d['kd_satker'], d['kd_satker_str']):
-                a, b = norm_kd(a), norm_kd(b)
-                if a and b: map_satker[a] = b
+        if {'nama_satker', 'kd_satker_str'}.issubset(d.columns):
+            for n, k in zip(d['nama_satker'], d['kd_satker_str']):
+                k = norm_kd(k)
+                if '.' in k: map_satker[kunci_nama(n)] = k
     satker_tanpa_padanan = set()
 
     def rapikan_satker(nama):
         s = str(nama).strip()
-        m = re.search(r'\s*-\s*(\d+)$', s)
+        m = re.search(r'\s*-\s*\d+$', s)
         if not m: return s
-        if m.group(1) in map_satker:
-            return f"{s[:m.start()]} - {map_satker[m.group(1)]}"
+        kode = map_satker.get(kunci_nama(s[:m.start()]))
+        if kode:
+            return f"{s[:m.start()]} - {kode}"
         if s not in satker_tanpa_padanan:
             satker_tanpa_padanan.add(s)
             log_print(f"⚠️ Tahun {tahun}: kode satker belum ada padanannya: {s}")
@@ -964,7 +968,7 @@ def process_tahun(tahun):
             'Kode RUP': kode_rup_asli,
             'Kode RUP Baru': kode_rup_baru,
             'Nama Instansi': val(ina, 'nama_instansi'),
-            'Satuan Kerja': val(ina, 'nama_satuan_kerja'),
+            'Satuan Kerja': rapikan_satker(val(ina, 'nama_satuan_kerja')),
             'Nama Paket': val(ina, 'nama_paket'),
             'Metode Pemilihan': metode,
             'Jenis Pengadaan': jenis,
