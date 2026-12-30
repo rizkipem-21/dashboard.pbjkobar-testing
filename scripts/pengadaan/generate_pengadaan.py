@@ -861,6 +861,19 @@ def process_tahun(tahun):
     jumlah_metode_cadangan = 0
     jumlah_jenis_cadangan = 0
 
+    # Cadangan status pencatatan non tender: kode paket yang SEMUA barisnya di Inaproc "Kontrak Selesai"
+    def rapikan_status(s):
+        return ' '.join(str(s).replace('_', ' ').split()).lower()
+
+    status_ina_per_paket = {}
+    for _, x in df_ina.iterrows():
+        k = norm_kd(x.get('kode_paket'))
+        if k:
+            status_ina_per_paket.setdefault(k, []).append(rapikan_status(val(x, 'status_paket')))
+    set_ina_kontrak_selesai = {k for k, v in status_ina_per_paket.items() if all(s == 'kontrak selesai' for s in v)}
+    paket_s3_berjalan = set()
+    paket_s3_diganti = set()
+
     data_inaproc = []
     jumlah_tidak_cocok = 0
     jumlah_rup_cadangan = {}
@@ -1014,12 +1027,18 @@ def process_tahun(tahun):
             })
 
         elif tipe_found == 'df3':
+            status_s3 = val(r, 'status_nontender_pct_ket')
+            if rapikan_status(status_s3) == 'paket sedang berjalan':
+                paket_s3_berjalan.add(kode_paket)
+                if kode_paket in set_ina_kontrak_selesai:
+                    status_s3 = 'Paket Selesai'
+                    paket_s3_diganti.add(kode_paket)
             det.update({
                 'Tahun Anggaran': val(r, 'tahun_anggaran', det['Tahun Anggaran']),
                 'Sumber Dana': val(r, 'sumber_dana', det['Sumber Dana']),
                 'MAK': get_anggaran_multi(cleaned_list, map_ang_p, 'mak'),
                 'NPWP 15': map_s3_npwp.get(kode_paket, ""), 'Alamat': map_s3_alamat.get(kode_paket, ""),
-                'Status': val(r, 'status_nontender_pct_ket'),
+                'Status': status_s3,
                 'Nilai PDN': val(r, 'nilai_pdn_pct'), 'Nilai UMK': val(r, 'nilai_umk_pct'),
                 'Cara Pengadaan': 'Pencatatan Non Tender', 'Sumber': 'Sumber 3'
             })
@@ -1120,6 +1139,10 @@ def process_tahun(tahun):
             })
 
     df_inaproc_rows = pd.DataFrame(data_inaproc)
+    if paket_s3_berjalan:
+        log_print(f"ℹ️ Tahun {tahun}: {len(paket_s3_diganti)} dari {len(paket_s3_berjalan)} paket pencatatan non tender 'Paket Sedang Berjalan' diganti menjadi 'Paket Selesai' (Inaproc: Kontrak Selesai)")
+        if paket_s3_diganti:
+            log_print(f"   Kode Paket: {', '.join(sorted(paket_s3_diganti))}")
     if jumlah_metode_cadangan:
         log_print(f"ℹ️ Tahun {tahun}: {jumlah_metode_cadangan} baris Metode Pemilihan diisi dari cadangan (Inaproc kosong / '-')")
     if jumlah_jenis_cadangan:

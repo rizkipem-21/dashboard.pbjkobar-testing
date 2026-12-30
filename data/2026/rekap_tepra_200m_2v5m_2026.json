@@ -57,8 +57,8 @@
     "Hasil_Pagu": 297872250.0,
     "Kontrak_Paket": 2,
     "Kontrak_Pagu": 297872250.0,
-    "SerahTerima_Paket": 0,
-    "SerahTerima_Pagu": 0.0,
+    "SerahTerima_Paket": 2,
+    "SerahTerima_Pagu": 297872250.0,
     "Belum_Paket": 0,
     "Belum_Pagu": 0.0,
     "Progres_Persen": 100.0
@@ -985,8 +985,8 @@
     "Hasil_Pagu": 55701144412.0,
     "Kontrak_Paket": 152,
     "Kontrak_Pagu": 46695399421.0,
-    "SerahTerima_Paket": 96,
-    "SerahTerima_Pagu": 24518939513.0,
+    "SerahTerima_Paket": 98,
+    "SerahTerima_Pagu": 24816811763.0,
     "Belum_Paket": 77,
     "Belum_Pagu": 48206762719.0,
     "Progres_Persen": 68.0
