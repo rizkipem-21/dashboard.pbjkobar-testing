@@ -314,15 +314,15 @@
   {
     "Satuan Kerja": "Dinas Perpustakaan dan Kearsipan - 2.23.2.24.0.00.01.0000",
     "Pagu Program": 700569391.0,
-    "Pagu Pengadaan": 535177291.0,
-    "Paket Penyedia": 60.0,
-    "RUP Penyedia": 243855369.0,
+    "Pagu Pengadaan": 533477291.0,
+    "Paket Penyedia": 94.0,
+    "RUP Penyedia": 533477291.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
-    "Total Paket Terumumkan": 60.0,
-    "Total RUP Terumumkan": 243855369.0,
-    "Selisih RUP Terumumkan": -291321922.0,
-    "Persentase": 45.56534313037584
+    "Total Paket Terumumkan": 94.0,
+    "Total RUP Terumumkan": 533477291.0,
+    "Selisih RUP Terumumkan": 0.0,
+    "Persentase": 100.0
   },
   {
     "Satuan Kerja": "Dinas Pertanian - 3.27.0.00.0.00.01.0000",
@@ -366,15 +366,15 @@
   {
     "Satuan Kerja": "Dinas Tenaga Kerja dan Transmigrasi - 2.07.3.32.0.00.01.0000",
     "Pagu Program": 2330571134.0,
-    "Pagu Pengadaan": 2150571134.0,
+    "Pagu Pengadaan": 1353030742.0,
     "Paket Penyedia": 84.0,
     "RUP Penyedia": 1353030742.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
     "Total Paket Terumumkan": 84.0,
     "Total RUP Terumumkan": 1353030742.0,
-    "Selisih RUP Terumumkan": -797540392.0,
-    "Persentase": 62.914949457328674
+    "Selisih RUP Terumumkan": 0.0,
+    "Persentase": 100.0
   },
   {
     "Satuan Kerja": "Inspektorat Daerah - 6.01.0.00.0.00.01.0000",
@@ -665,15 +665,15 @@
   {
     "Satuan Kerja": "Laboratorium Kesehatan Daerah - 1.02.0.00.0.00.01.0003",
     "Pagu Program": 2670750042.0,
-    "Pagu Pengadaan": 2670750030.0,
+    "Pagu Pengadaan": 2670750042.0,
     "Paket Penyedia": 20.0,
     "RUP Penyedia": 2639850030.0,
     "Paket Swakelola": 3.0,
     "RUP Swakelola": 30900000.0,
     "Total Paket Terumumkan": 23.0,
     "Total RUP Terumumkan": 2670750030.0,
-    "Selisih RUP Terumumkan": 0.0,
-    "Persentase": 100.0
+    "Selisih RUP Terumumkan": -12.0,
+    "Persentase": 99.99999955068802
   },
   {
     "Satuan Kerja": "Laboratorium Lingkungan - 2.11.0.00.0.00.01.0001",
@@ -822,14 +822,14 @@
     "Satuan Kerja": "Puskesmas Madurejo - 1.02.0.00.0.00.01.0005",
     "Pagu Program": 3134258300.0,
     "Pagu Pengadaan": 373421530.0,
-    "Paket Penyedia": 40.0,
-    "RUP Penyedia": 827413639.0,
+    "Paket Penyedia": 42.0,
+    "RUP Penyedia": 857332239.0,
     "Paket Swakelola": 0.0,
     "RUP Swakelola": 0.0,
-    "Total Paket Terumumkan": 40.0,
-    "Total RUP Terumumkan": 827413639.0,
-    "Selisih RUP Terumumkan": 453992109.0,
-    "Persentase": 221.57630787919484
+    "Total Paket Terumumkan": 42.0,
+    "Total RUP Terumumkan": 857332239.0,
+    "Selisih RUP Terumumkan": 483910709.0,
+    "Persentase": 229.58832582577656
   },
   {
     "Satuan Kerja": "Puskesmas Mendawai - 1.02.0.00.0.00.01.0006",

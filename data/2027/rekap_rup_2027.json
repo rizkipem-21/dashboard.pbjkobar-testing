@@ -1,7 +1,7 @@
 [
   {
     "Satuan Kerja": "DINAS KOMUNIKASI, INFORMATIKA, STATISTIK DAN PERSANDIAN - 2.16.2.20.2.21.01.0000",
-    "Pagu Program": 5233244560.0,
+    "Pagu Program": 5233244560,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 53,
     "RUP Penyedia": 4263837172,
@@ -14,7 +14,7 @@
   },
   {
     "Satuan Kerja": "DINAS LINGKUNGAN HIDUP - 2.11.3.28.0.00.01.0000",
-    "Pagu Program": 20945053029.0,
+    "Pagu Program": 20945053029,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 36,
     "RUP Penyedia": 10984310024,
@@ -27,7 +27,7 @@
   },
   {
     "Satuan Kerja": "DINAS PEKERJAAN UMUM DAN PENATAAN RUANG - 1.03.0.00.0.00.01.0000",
-    "Pagu Program": 88591346223.0,
+    "Pagu Program": 88591346223,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 205,
     "RUP Penyedia": 19086266330,
@@ -40,7 +40,7 @@
   },
   {
     "Satuan Kerja": "DINAS PEMBERDAYAAN PEREMPUAN DAN PERLINDUNGAN ANAK, PENGENDALIAN PENDUDUK DAN KELUARGA BERENCANA - 2.08.2.14.0.00.01.0000",
-    "Pagu Program": null,
+    "Pagu Program": 3709737000,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 19,
     "RUP Penyedia": 63373282,
@@ -53,7 +53,7 @@
   },
   {
     "Satuan Kerja": "DINAS PERINDUSTRIAN, PERDAGANGAN, KOPERASI, USAHA KECIL DAN MENENGAH - 2.17.3.30.3.31.01.0000",
-    "Pagu Program": 18811306410.0,
+    "Pagu Program": 18811306410,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 2,
     "RUP Penyedia": 2085455580,
@@ -66,7 +66,7 @@
   },
   {
     "Satuan Kerja": "DINAS PERPUSTAKAAN DAN KEARSIPAN - 2.23.2.24.0.00.01.0000",
-    "Pagu Program": 1041716728.0,
+    "Pagu Program": 1041716728,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 86,
     "RUP Penyedia": 534790496,
@@ -79,7 +79,7 @@
   },
   {
     "Satuan Kerja": "DINAS PERUMAHAN RAKYAT, KAWASAN PEMUKIMAN DAN PERTANAHAN - 1.04.2.10.0.00.01.0000",
-    "Pagu Program": 61579653310.0,
+    "Pagu Program": 61579653310,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 52,
     "RUP Penyedia": 364163490,
@@ -92,7 +92,7 @@
   },
   {
     "Satuan Kerja": "INSPEKTORAT DAERAH - 6.01.0.00.0.00.01.0000",
-    "Pagu Program": 8031668000.0,
+    "Pagu Program": 8031668000,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 65,
     "RUP Penyedia": 1213377045,
@@ -105,7 +105,7 @@
   },
   {
     "Satuan Kerja": "PUSKESMAS SAMBI - 1.02.0.00.0.00.01.0018",
-    "Pagu Program": 994592000.0,
+    "Pagu Program": 994592000,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 18,
     "RUP Penyedia": 282341574,
@@ -118,7 +118,7 @@
   },
   {
     "Satuan Kerja": "RUMAH SAKIT UMUM DAERAH SULTAN IMANUDDIN - 1.02.0.00.0.00.01.0001",
-    "Pagu Program": 161438900000.0,
+    "Pagu Program": 161438900000,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 2,
     "RUP Penyedia": 5034180000,
@@ -131,7 +131,7 @@
   },
   {
     "Satuan Kerja": "SEKRETARIAT DAERAH - 4.01.0.00.0.00.01.0000",
-    "Pagu Program": 24011080859.0,
+    "Pagu Program": 24011080859,
     "Pagu Pengadaan": null,
     "Paket Penyedia": 25,
     "RUP Penyedia": 825552650,
