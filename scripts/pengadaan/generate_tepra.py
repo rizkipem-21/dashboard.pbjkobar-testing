@@ -38,9 +38,9 @@ def print(*args, **kwargs):
     except OSError: pass
 print(f"\n=== {os.path.basename(__file__)} mulai {datetime.now().strftime('%H:%M:%S')} ===")
 
-SET_PEMILIHAN = {'bapbast', 'berlangsung', 'completed', 'kontrak', 'non tender selesai', 'on process', 'paket sedang berjalan', 'paket selesai', 'payment outside system', 'spmkspp', 'sppbj'}
-SET_KONTRAK = {'bapbast', 'completed', 'kontrak', 'on process', 'paket sedang berjalan', 'paket selesai', 'payment outside system', 'spmkspp'}
-SET_SERAH_TERIMA = {'bapbast', 'completed', 'paket selesai', 'payment outside system'}
+SET_PEMILIHAN = {'bapbast', 'berlangsung', 'completed', 'kontrak', 'non tender selesai', 'on process', 'paket sedang berjalan', 'paket selesai', 'payment outside system', 'spmkspp', 'sppbj', 'tender selesai', 'kinerja dinilai'}
+SET_KONTRAK = {'bapbast', 'completed', 'kontrak', 'on process', 'paket sedang berjalan', 'paket selesai', 'payment outside system', 'spmkspp', 'kinerja dinilai'}
+SET_SERAH_TERIMA = {'bapbast', 'completed', 'paket selesai', 'payment outside system', 'kinerja dinilai'}
 
 
 def safe_float(val):

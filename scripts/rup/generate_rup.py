@@ -163,6 +163,92 @@ def rekap_dari_cadangan(tahun, data_dir, df_master, df_program, df_struktur):
                   'Paket Swakelola', 'RUP Swakelola', 'Total Paket Terumumkan', 'Total RUP Terumumkan',
                   'Selisih RUP Terumumkan', 'Persentase']]
 
+catatan_pagu = []
+
+def ambil_pagu_dashboard(kode_satker, tahun, data_dir):
+    """Belanja Pengadaan per satker dari API dashboard. Return (nilai {kode: pagu}, jumlah gagal diambil)"""
+    import requests
+    path_cache = os.path.join(data_dir, f"v1_dashboard_struktur_{tahun}.json")
+    try:
+        with open(path_cache, 'r', encoding='utf-8') as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
+
+    try:
+        with open(os.path.join(BASE_DIR, 'token.txt'), 'r', encoding='utf-8-sig') as f:
+            token = f.read().strip()
+    except OSError:
+        token = ""
+    headers = {"Authorization": f"Bearer {token}", "User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+
+    gagal, beruntun = 0, 0
+    for i, kode in enumerate(kode_satker, 1):
+        if beruntun >= 3:   # server/token bermasalah, sisanya tidak dicoba
+            gagal += 1
+            continue
+        params = {"tahun": tahun, "jenis": 4, "instansi": "D228", "satker": kode}
+        berhasil = False
+        for percobaan in range(1, 4):
+            try:
+                res = requests.get("https://data.inaproc.id/api/v1/dashboard/profil/table",
+                                   params=params, headers=headers, timeout=30)
+                if res.status_code in (401, 403):
+                    log_print(f"  -> [!] Akses ditolak ({res.status_code}), pengambilan pagu dihentikan.")
+                    beruntun = 3
+                    break
+                res.raise_for_status()
+                isi = res.json()
+                if not isi.get('success'):
+                    raise ValueError("respons tidak sukses")
+                cache[kode] = float(isi['data']['data']['belanja_barang_jasa'])
+                berhasil = True
+                break
+            except Exception as e:
+                log_print(f"  -> [!] Gagal ambil pagu {kode} (coba {percobaan}/3): {str(e)[:80]}")
+                if percobaan < 3: time.sleep(5 * percobaan)
+        if berhasil:
+            beruntun = 0
+            log_print(f"  -> Pagu dashboard {i}/{len(kode_satker)}: {kode}")
+        else:
+            gagal += 1
+            beruntun += 1
+        time.sleep(1)
+
+    try:
+        with open(path_cache, 'w', encoding='utf-8') as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except OSError:
+        log_print("  -> [!] Gagal menyimpan file cadangan struktur.")
+    return cache, gagal
+
+def lengkapi_pagu(df_final, tahun, data_dir):
+    """Isi Pagu Pengadaan yang kosong/0 dari dashboard (hanya tahun n+1)"""
+    if tahun <= tahun_n:
+        return df_final
+    df = df_final.copy()
+    for col in ['Pagu Pengadaan', 'Selisih RUP Terumumkan', 'Persentase']:
+        df[col] = pd.to_numeric(df[col], errors='coerce').astype(float)
+
+    kosong = df['Pagu Pengadaan'].fillna(0) <= 0
+    if not kosong.any():
+        return df
+
+    kode = df.loc[kosong, 'Satuan Kerja'].astype(str).str.rsplit(' - ', n=1).str[-1].str.strip()
+    log_print(f"Pagu Pengadaan kosong pada {len(kode)} satker, mengambil dari dashboard...")
+    nilai, gagal = ambil_pagu_dashboard(list(kode.unique()), tahun, data_dir)
+
+    pagu = pd.to_numeric(kode.map(nilai), errors='coerce').astype(float)
+    pagu = pagu.where(pagu > 0)   # 0 dianggap belum tersedia -> dikosongkan
+    df.loc[kosong, 'Pagu Pengadaan'] = pagu
+    df.loc[kosong, 'Selisih RUP Terumumkan'] = df.loc[kosong, 'Total RUP Terumumkan'] - pagu
+    df.loc[kosong, 'Persentase'] = df.loc[kosong, 'Total RUP Terumumkan'] / pagu * 100
+
+    terisi = int(pagu.notna().sum())
+    catatan_pagu.append(f"ℹ️ Tahun {tahun}: pagu pengadaan dari dashboard {terisi} satker, "
+                        f"masih kosong {len(kode) - terisi}, gagal diambil {gagal}")
+    return df
+
 def process_tahun(tahun):
     log_print(f"\n--- MEMPROSES DATA TAHUN {tahun} ---")
     data_dir = os.path.join(BASE_DIR, 'data', str(tahun))
@@ -179,8 +265,8 @@ def process_tahun(tahun):
     df_program   = pd.DataFrame(load_json_local(s_program))
     df_struktur  = pd.DataFrame(load_json_local(s_struktur))
 
-    if df_penyedia.empty and df_swakelola.empty:
-        df_cadangan = rekap_dari_cadangan(tahun, data_dir, df_master, df_program, df_struktur)
+    if tahun >= tahun_n and df_penyedia.empty and df_swakelola.empty:
+        df_cadangan = rekap_dari_cadangan(tahun, data_dir, df_master, df_program, df_struktur) if tahun > tahun_n else None
         if df_cadangan is not None:
             log_print(f"Data terumumkan kosong. Tahun {tahun} memakai data cadangan.")
             tahun_cadangan.append(tahun)
@@ -266,6 +352,7 @@ def process_tahun(tahun):
     return simpan_rekap(df_final, tahun, data_dir)
 
 def simpan_rekap(df_final, tahun, data_dir):
+    df_final = lengkapi_pagu(df_final, tahun, data_dir)
     output_json = os.path.join(data_dir, f"rekap_rup_{tahun}.json")
     with open(output_json, "w", encoding="utf-8") as f:
         data_json = df_final.astype(object).where(df_final.notna(), None).to_dict(orient='records')
@@ -353,6 +440,8 @@ if __name__ == "__main__":
         pesan = f"✅ UPDATE RUP HARIAN SELESAI ✅\n\nSeluruh proses ekstraksi dan generate data berhasil.\n\n📊 RINGKASAN EKSEKUSI:\n{info_tambahan}🔹 Generate RUP: Selesai\n\n"
     if tahun_cadangan:
         pesan += "".join(f"ℹ️ Tahun {t} memakai data cadangan\n" for t in tahun_cadangan) + "\n"
+    if catatan_pagu:
+        pesan += "\n".join(catatan_pagu) + "\n\n"
     pesan += f"⏱ Durasi Total: {durasi_str}\n📅 Waktu: {get_waktu_indonesia()}"
     kirim_telegram_aman(pesan)
 
